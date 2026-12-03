@@ -82,9 +82,13 @@ variable "ec2_key_name" {
 }
 
 variable "ssh_allowed_cidr" {
-  description = "CIDR permitido para acesso SSH (restrinja ao seu IP)"
+  description = "CIDR permitido para acesso SSH — restrinja ao seu IP (/32). Nunca use 0.0.0.0/0 em produção."
   type        = string
-  default     = "0.0.0.0/0"
+
+  validation {
+    condition     = var.ssh_allowed_cidr != "0.0.0.0/0"
+    error_message = "ssh_allowed_cidr não pode ser 0.0.0.0/0. Defina o seu IP com /32, ex: '203.0.113.10/32'."
+  }
 }
 
 # ------------------------------------------------------------------------------

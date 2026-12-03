@@ -33,7 +33,7 @@ ec2_key_name      = "vockey"
 
 # IMPORTANTE: Restrinja ao seu IP para maior segurança
 # Obtenha seu IP: curl -s ifconfig.me
-ssh_allowed_cidr  = "0.0.0.0/0"  # ⚠️ ALTERE PARA SEU IP/32
+ssh_allowed_cidr  = "SEU_IP_AQUI/32"  # ⚠️ OBRIGATÓRIO: substitua pelo seu IP (curl -s ifconfig.me)
 
 # ------------------------------------------------------------------------------
 # Database (RDS)
@@ -42,5 +42,5 @@ ssh_allowed_cidr  = "0.0.0.0/0"  # ⚠️ ALTERE PARA SEU IP/32
 db_instance_class    = "db.t3.micro"
 db_name              = "moodle"
 db_username          = "moodleuser"
-db_password          = "ChangeMeToSecurePassword123!"  # ⚠️ ALTERE ESTA SENHA
+db_password          = "DEFINA_VIA_ENV_VAR"  # ⚠️ Use: export TF_VAR_db_password='sua_senha_aqui'
 db_allocated_storage = 20

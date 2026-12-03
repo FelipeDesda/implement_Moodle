@@ -12,13 +12,13 @@ resource "aws_security_group" "rds" {
   description = "Security group para RDS PostgreSQL - acesso apenas da EC2"
   vpc_id      = var.vpc_id
 
-  # Egress - Restrito (RDS não precisa sair)
+  # Egress - Bloqueado (RDS não precisa iniciar conexões com a internet)
   egress {
-    description = "Allow all outbound"
+    description = "Deny all outbound"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = []
   }
 
   tags = {
