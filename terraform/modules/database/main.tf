@@ -53,7 +53,7 @@ resource "aws_db_instance" "moodle" {
 
   # Storage
   allocated_storage     = var.db_allocated_storage
-  max_allocated_storage = var.db_allocated_storage * 2  # Auto-scaling até 2x
+  max_allocated_storage = var.db_allocated_storage * 2 # Auto-scaling até 2x
   storage_type          = "gp3"
   storage_encrypted     = true
 
@@ -74,7 +74,7 @@ resource "aws_db_instance" "moodle" {
   maintenance_window      = "mon:04:00-mon:05:00"
 
   # Snapshots
-  skip_final_snapshot       = true  # Para ambiente de desenvolvimento
+  skip_final_snapshot       = true # Para ambiente de desenvolvimento
   final_snapshot_identifier = "${var.project_name}-final-snapshot-${formatdate("YYYY-MM-DD-hhmm", timestamp())}"
   copy_tags_to_snapshot     = true
 
@@ -89,7 +89,7 @@ resource "aws_db_instance" "moodle" {
   apply_immediately          = false
 
   # Deletion protection
-  deletion_protection = false  # Para ambiente de desenvolvimento
+  deletion_protection = false # Para ambiente de desenvolvimento
 
   tags = {
     Name        = "${var.project_name}-postgres"

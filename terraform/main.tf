@@ -69,14 +69,14 @@ data "aws_ami" "amazon_linux_2023" {
 module "networking" {
   source = "./modules/networking"
 
-  vpc_cidr             = var.vpc_cidr
-  public_subnet_cidr   = var.public_subnet_cidr
+  vpc_cidr              = var.vpc_cidr
+  public_subnet_cidr    = var.public_subnet_cidr
   private_subnet_a_cidr = var.private_subnet_a_cidr
   private_subnet_b_cidr = var.private_subnet_b_cidr
-  availability_zone_a  = var.availability_zone_a
-  availability_zone_b  = var.availability_zone_b
-  environment          = var.environment
-  project_name         = var.project_name
+  availability_zone_a   = var.availability_zone_a
+  availability_zone_b   = var.availability_zone_b
+  environment           = var.environment
+  project_name          = var.project_name
 }
 
 # ==============================================================================
@@ -88,20 +88,20 @@ module "database" {
   source = "./modules/database"
 
   # Dependências de rede
-  vpc_id                = module.networking.vpc_id
-  private_subnet_a_id   = module.networking.private_subnet_a_id
-  private_subnet_b_id   = module.networking.private_subnet_b_id
-  
+  vpc_id              = module.networking.vpc_id
+  private_subnet_a_id = module.networking.private_subnet_a_id
+  private_subnet_b_id = module.networking.private_subnet_b_id
+
   # Configuração do RDS
-  db_instance_class     = var.db_instance_class
-  db_name               = var.db_name
-  db_username           = var.db_username
-  db_password           = var.db_password
-  db_allocated_storage  = var.db_allocated_storage
-  
+  db_instance_class    = var.db_instance_class
+  db_name              = var.db_name
+  db_username          = var.db_username
+  db_password          = var.db_password
+  db_allocated_storage = var.db_allocated_storage
+
   # Tags
-  environment           = var.environment
-  project_name          = var.project_name
+  environment  = var.environment
+  project_name = var.project_name
 
   depends_on = [module.networking]
 }
@@ -114,30 +114,30 @@ module "compute" {
   source = "./modules/compute"
 
   # Dependências de rede
-  vpc_id            = module.networking.vpc_id
-  public_subnet_id  = module.networking.public_subnet_id
-  
+  vpc_id           = module.networking.vpc_id
+  public_subnet_id = module.networking.public_subnet_id
+
   # Configuração da instância
-  instance_type     = var.ec2_instance_type
-  ami_id            = data.aws_ami.amazon_linux_2023.id
-  key_name          = var.ec2_key_name
-  
+  instance_type = var.ec2_instance_type
+  ami_id        = data.aws_ami.amazon_linux_2023.id
+  key_name      = var.ec2_key_name
+
   # IAM
   iam_instance_profile = data.aws_iam_instance_profile.lab_role.name
-  
+
   # Configuração do Moodle
-  db_host           = module.database.db_address
-  db_name           = var.db_name
-  db_user           = var.db_username
-  db_password       = var.db_password
-  moodle_site_url   = "http://localhost"  # Será atualizado pelo container
-  
+  db_host         = module.database.db_address
+  db_name         = var.db_name
+  db_user         = var.db_username
+  db_password     = var.db_password
+  moodle_site_url = "http://localhost" # Será atualizado pelo container
+
   # Segurança
-  ssh_allowed_cidr  = var.ssh_allowed_cidr
-  
+  ssh_allowed_cidr = var.ssh_allowed_cidr
+
   # Tags
-  environment       = var.environment
-  project_name      = var.project_name
+  environment  = var.environment
+  project_name = var.project_name
 
   depends_on = [module.networking]
 }

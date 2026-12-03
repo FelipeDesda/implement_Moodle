@@ -76,7 +76,7 @@ output "rds_database_name" {
 
 output "connection_instructions" {
   description = "Instruções para conectar ao ambiente"
-  value = <<-EOT
+  value       = <<-EOT
     
     ========================================
     MOODLE INFRASTRUCTURE - CONNECTION INFO
