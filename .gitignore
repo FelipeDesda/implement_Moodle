@@ -46,7 +46,11 @@ web_modules/
 
 # TypeScript cache
 *.tsbuildinfo
-.kiro/
+
+# Kiro IDE — ignorar apenas arquivos de sessão e cache, manter specs e steering
+.kiro/settings/
+.kiro/session*
+# Manter: .kiro/specs/, .kiro/steering/, .kiro/hooks/
 
 # Optional npm cache directory
 .npm
