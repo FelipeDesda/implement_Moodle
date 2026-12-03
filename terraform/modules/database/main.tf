@@ -1,6 +1,7 @@
 # ==============================================================================
 # Database Module - RDS PostgreSQL
 # ==============================================================================
+# TODO: Defina db_password via variável de ambiente ou terraform.tfvars — nunca em texto simples.
 
 # ------------------------------------------------------------------------------
 # Security Group - RDS

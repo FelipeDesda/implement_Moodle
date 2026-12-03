@@ -1,6 +1,7 @@
 # ==============================================================================
 # Variables - Moodle Infrastructure
 # ==============================================================================
+# TODO: Copie terraform.tfvars.example para terraform.tfvars e preencha db_password e ssh_allowed_cidr.
 
 # ------------------------------------------------------------------------------
 # General

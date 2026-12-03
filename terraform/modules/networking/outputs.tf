@@ -1,6 +1,7 @@
 # ==============================================================================
 # Networking Module - Outputs
 # ==============================================================================
+# TODO: Adicione outputs extras se novos recursos de rede forem criados.
 
 output "vpc_id" {
   description = "ID da VPC"

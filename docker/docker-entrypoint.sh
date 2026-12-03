@@ -2,6 +2,7 @@
 # =============================================================================
 # Entrypoint para o contêiner Moodle
 # Gera automaticamente o config.php com base nas variáveis de ambiente
+# TODO: Atualize $CFG->wwwroot com o DNS público da EC2 após o deploy na AWS.
 # =============================================================================
 
 set -e

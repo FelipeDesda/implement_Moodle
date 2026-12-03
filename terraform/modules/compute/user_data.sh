@@ -4,6 +4,7 @@
 # ==============================================================================
 # Este script é executado na primeira inicialização da instância EC2
 # Instala Docker, Docker Compose e inicializa o Moodle
+# TODO: Altere MOODLE_PASSWORD abaixo para uma senha segura antes do deploy.
 # ==============================================================================
 
 set -Eeuo pipefail

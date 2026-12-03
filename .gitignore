@@ -79,6 +79,7 @@ web_modules/
 *.tfvars
 *.tfvars.json
 terraform.tfstate
+terraform.tfstate.backup
 terraform.tfstate.*
 *.tfplan
 tfplan

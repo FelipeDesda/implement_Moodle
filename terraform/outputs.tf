@@ -1,6 +1,7 @@
 # ==============================================================================
 # Outputs - Moodle Infrastructure
 # ==============================================================================
+# TODO: Após o terraform apply, copie o valor de moodle_url para acessar o Moodle no navegador.
 
 # ------------------------------------------------------------------------------
 # Networking Outputs

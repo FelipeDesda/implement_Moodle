@@ -1,6 +1,7 @@
 # ==============================================================================
 # Networking Module - VPC, Subnets, Internet Gateway, Route Tables
 # ==============================================================================
+# TODO: Ajuste os CIDRs e AZs em variables.tf conforme necessário para o seu ambiente.
 
 # ------------------------------------------------------------------------------
 # VPC

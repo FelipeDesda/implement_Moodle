@@ -1,6 +1,7 @@
 # ==============================================================================
 # Compute Module - Outputs
 # ==============================================================================
+# TODO: Adicione outputs extras (ex: private_ip) se precisar acessar a instância internamente.
 
 output "instance_id" {
   description = "ID da instância EC2"

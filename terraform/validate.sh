@@ -3,6 +3,7 @@
 # Terraform Validation Script
 # ==============================================================================
 # Este script executa validações de sintaxe, formatação e segurança
+# TODO: Execute este script a partir do diretório terraform/ antes de abrir uma PR.
 # ==============================================================================
 
 set -e

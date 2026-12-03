@@ -3,6 +3,8 @@
 # ==============================================================================
 # Este arquivo orquestra a criação da infraestrutura completa do Moodle,
 # integrando os módulos de networking, compute e database.
+# TODO: Configure os secrets AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY e
+#       AWS_SESSION_TOKEN no GitHub antes de executar o workflow terraform-plan.
 # ==============================================================================
 
 terraform {

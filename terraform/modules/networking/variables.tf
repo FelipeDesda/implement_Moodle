@@ -1,6 +1,7 @@
 # ==============================================================================
 # Networking Module - Variables
 # ==============================================================================
+# TODO: Revise os valores default das variáveis antes de executar o terraform plan.
 
 variable "vpc_cidr" {
   description = "CIDR block para a VPC"

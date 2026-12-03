@@ -1,6 +1,7 @@
 # ==============================================================================
 # Database Module - Outputs
 # ==============================================================================
+# TODO: Adicione output de db_username se o módulo compute precisar referenciá-lo explicitamente.
 
 output "db_instance_id" {
   description = "ID da instância RDS"
